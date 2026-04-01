@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Culling Game — Jujutsu Kaisen</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323:wght@400&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ============ LOGIN MODAL ============ -->
+  <div id="login-screen" class="screen active">
+    <div class="login-box pixel-box">
+      <div class="title-logo">
+        <div class="logo-line1">CULLING</div>
+        <div class="logo-line2">GAME</div>
+        <div class="logo-sub">— JUJUTSU KAISEN —</div>
+      </div>
+      <div class="avatar-selector">
+        <p class="label">CHOOSE YOUR AVATAR</p>
+        <div class="avatar-grid" id="avatar-grid">
+          <!-- Injected by JS -->
+        </div>
+      </div>
+      <div class="input-row">
+        <label class="label">USERNAME</label>
+        <input id="username-input" type="text" class="pixel-input" maxlength="12" placeholder="ENTER NAME..." />
+      </div>
+      <button class="pixel-btn btn-red" id="start-btn">▶ ENTER THE COLONY</button>
+      <p id="login-error" class="error-msg"></p>
+    </div>
+  </div>
+
+  <!-- ============ MAIN WRAPPER ============ -->
+  <div id="game-wrapper" class="hidden">
+
+    <!-- TOP BAR -->
+    <div class="topbar">
+      <div class="topbar-left">
+        <img id="hud-avatar" class="hud-avatar" src="" alt="avatar" />
+        <span id="hud-username" class="hud-name"></span>
+      </div>
+      <div class="topbar-center">
+        <span class="label">POINTS</span>
+        <span id="hud-points" class="hud-points">0</span>
+        <span class="label" style="margin-left:18px;">AUTO</span>
+        <span id="hud-auto" class="hud-auto">+0/s</span>
+      </div>
+      <div class="topbar-right">
+        <button class="nav-btn active" data-screen="game">⚔ GAME</button>
+        <button class="nav-btn" data-screen="upgrades">⬆ UPGRADES</button>
+        <button class="nav-btn" data-screen="leaderboard">🏆 COLONY</button>
+      </div>
+    </div>
+
+    <!-- ============ GAME SCREEN ============ -->
+    <div id="screen-game" class="main-screen active">
+      <div class="game-area">
+        <div class="arena-frame pixel-box">
+          <div class="arena-title">— COLONY BARRIER —</div>
+          <div id="enemy-container" class="enemy-container">
+            <!-- Enemy spawned by JS -->
+          </div>
+          <div id="combo-display" class="combo-display hidden"></div>
+        </div>
+        <div class="game-sidebar">
+          <div class="stat-box pixel-box">
+            <div class="stat-title">SESSION STATS</div>
+            <div class="stat-row"><span>KILLED</span><span id="stat-killed">0</span></div>
+            <div class="stat-row"><span>TOTAL PTS</span><span id="stat-total">0</span></div>
+            <div class="stat-row"><span>BEST COMBO</span><span id="stat-combo">0</span></div>
+          </div>
+          <div class="stat-box pixel-box" style="margin-top:12px;">
+            <div class="stat-title">ACTIVE TECHNIQUES</div>
+            <div id="active-techniques" class="techniques-list">
+              <div class="technique-empty">None yet — buy upgrades!</div>
+            </div>
+          </div>
+          <div class="next-enemy-box pixel-box" style="margin-top:12px;">
+            <div class="stat-title">NEXT ENEMY</div>
+            <div id="enemy-queue-preview" class="queue-preview">—</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ UPGRADES SCREEN ============ -->
+    <div id="screen-upgrades" class="main-screen">
+      <div class="upgrades-header">
+        <div class="upgrades-title">⚡ TECHNIQUE STORE</div>
+        <div class="upgrades-subtitle">Spend points to unlock cursed techniques</div>
+      </div>
+      <div class="upgrades-grid" id="upgrades-grid">
+        <!-- Injected by JS -->
+      </div>
+    </div>
+
+    <!-- ============ LEADERBOARD SCREEN ============ -->
+    <div id="screen-leaderboard" class="main-screen">
+      <div class="lb-container">
+        <div class="lb-header">
+          <div class="lb-title">★ COLONY RANKINGS ★</div>
+          <div class="lb-subtitle">TOP SORCERERS</div>
+        </div>
+
+        <!-- My Rank Card -->
+        <div class="my-rank-card pixel-box" id="my-rank-card">
+          <div class="mr-label">YOUR RANK</div>
+          <div class="mr-content">
+            <span class="mr-rank" id="my-rank-num">#—</span>
+            <img id="my-rank-avatar" class="mr-avatar" src="" alt="you" />
+            <span id="my-rank-name" class="mr-name"></span>
+            <span id="my-rank-pts" class="mr-pts">0 pts</span>
+          </div>
+        </div>
+
+        <!-- Top 20 List -->
+        <div class="lb-table pixel-box">
+          <div class="lb-table-header">
+            <span class="lbh-rank">RNK</span>
+            <span class="lbh-user">SORCERER</span>
+            <span class="lbh-pts">POINTS</span>
+          </div>
+          <div id="lb-rows" class="lb-rows">
+            <div class="lb-loading">LOADING RANKINGS...</div>
+          </div>
+        </div>
+
+        <button class="pixel-btn btn-blue lb-refresh-btn" id="lb-refresh">↺ REFRESH</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- FLOATING SCORE POPUP TEMPLATE (cloned by JS) -->
+  <div id="score-popup-template" class="score-popup hidden">+0</div>
+
+  <script type="module" src="firebase.js"></script>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
